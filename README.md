@@ -51,7 +51,7 @@ npx tsc --noEmit -p convex/tsconfig.json  # type check Convex functions
 | `convex/` | Schema, auth, saved visits |
 | `tests/` | Engine tests on made-up patients |
 | `research/` | The sourced research behind every rule |
-| `offline/` | Single-file build that runs with no network |
+| `offline/` | Script that packs the app into one HTML file that runs with no network |
 | `docs/` | [Architecture](docs/ARCHITECTURE.md), [Roadmap](docs/ROADMAP.md) |
 
 `AGENTS.md` and `CLAUDE.md` are Convex's notes for coding agents. The Convex CLI expects them.
