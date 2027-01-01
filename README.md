@@ -1,81 +1,66 @@
-# Xustho
+﻿# Xustho (সুস্থ)
 
-Xustho is a tablet tool the doctor holds during a visit. The doctor taps the patient's answers, and Xustho drafts a personalised diet plan and exercise plan. Red flags are shown to the doctor as flags; they never block the visit. The doctor edits the draft and approves it.
+A doctor in a busy OPD has a few minutes per patient. Diabetes and blood pressure advice usually ends up as one line: *eat less sugar, walk more*. Xustho turns those few minutes into a real plan.
 
-Live demo: [xustho-demo.vercel.app](https://xustho-demo.vercel.app)
+The doctor asks the questions on the tablet and taps the answers. Xustho scores the risk, marks anything the doctor should look at, and drafts a diet and exercise plan built from what this patient eats, how they work and how they live. The doctor edits it, approves it and hands it over.
 
-**Status:** Demo prototype, synthetic patients only, draft and not medically reviewed; the UI is changing fast.
+**[Live demo](https://xustho-demo.vercel.app)**, sign in with `demo` / `xustho-demo-2027`. It comes with three sample visits.
 
-Current scope: adults with type 2 diabetes risk or high blood pressure, not pregnant.
+![Approved plan](docs/plan.png)
+
+## How it works
+
+```
+answers  ->  rule engine  ->  scores + flags + plan lines  ->  doctor edits  ->  approved visit
+```
+
+- **The rules are data, not code.** Questions, score bands, red flags and plan lines live in versioned JSON under `rules/`. If a number changes, the JSON changes and the code stays the same.
+- **Every rule has a source.** Each plan line and cut point points back to a row in `research/`, and that row cites the guideline it came from: the ICMR diet guide, WHO, the Indian Diabetes Risk Score, CBAC and others.
+- **The engine is pure.** `src/engine/` takes answers and returns results. It has no UI and no network, so it runs and is tested on its own.
+- **The doctor decides.** Red flags show up for the doctor and never stop the visit. Every patient gets a draft plan, and nothing is final until the doctor approves it.
+
+This version covers adults with type 2 diabetes risk or high blood pressure. It uses 28 questions, 25 red flags and about 50 sourced plan lines.
 
 ## Stack
 
-- [Vite](https://vite.dev) + [React](https://react.dev) 19 + TypeScript
-- [Convex](https://www.convex.dev) for saved visits, with [Convex Auth](https://docs.convex.dev/auth/convex-auth) (username and password) for sign-in
-- [Vercel](https://vercel.com) for hosting
-- [Vitest](https://vitest.dev) for tests
+[Vite](https://vite.dev) + [React](https://react.dev) 19 + TypeScript. [Convex](https://www.convex.dev) saves visits, and [Convex Auth](https://docs.convex.dev/auth/convex-auth) handles sign-in. [Vercel](https://vercel.com) hosts it, and [Vitest](https://vitest.dev) runs the tests.
 
 ## Run it
 
-Needs Node.js 22.12 or newer.
+You need Node.js 22.12 or newer.
 
 ```sh
 npm ci
-npx convex dev --once   # first time: pick your own Convex dev project; writes .env.local
+npx convex dev --once   # first run: pick your own Convex dev project; writes .env.local
 npm run dev             # http://localhost:5173
 ```
 
-The app reads `VITE_CONVEX_URL` from `.env.local`. That file is not in the repo. Create a test account on the sign-in screen. Sign-up is open and has no email recovery; an account does not prove medical credentials.
-
 ```sh
-npm test                                  # Vitest: engine, review and UI helper tests
-npm run build                             # type check, then production build into dist/
-npx tsc --noEmit -p convex/tsconfig.json  # type check the Convex functions
+npm test                                  # engine, review and UI helper tests
+npm run build                             # type check + production build
+npx tsc --noEmit -p convex/tsconfig.json  # type check Convex functions
 ```
 
-Rebuild the offline copy (PowerShell):
+## Where things are
 
-```powershell
-$env:VITE_OFFLINE='1'
-npx vite build --outDir offline/build --base ./
-node offline/make.mjs
-Remove-Item Env:VITE_OFFLINE
-```
-
-## Folder map
-
-| Path | What it holds |
+| Path | What |
 | --- | --- |
-| `src/engine/` | Rule engine: answers in, scores, red flags and plan lines out. Pure TypeScript, no UI. |
-| `rules/dm-bp/<version>/` | Rule data as JSON: questions, score bands, red flags, plan lines. Each entry names its source. |
-| `src/ui/` | React screens: sign-in, the visit, the plan review, the patient copy, past visits. |
-| `src/styles/` | CSS, fonts and illustration sheets for the clinic look. |
-| `convex/` | Convex schema, sign-in setup and the functions that save and list each account's visits. |
-| `tests/` | Engine tests against synthetic test patients (`tests/fixtures/`), and plan review tests. UI helper tests sit next to their code in `src/ui/`. |
-| `offline/` | Script that packs the app into one HTML file that runs with no network or login, plus the built file. |
-| `research/` | The sourced research the rules were built from (read-only copy). |
-| `docs/` | Architecture and roadmap. |
+| `src/engine/` | Rule engine |
+| `rules/dm-bp/<version>/` | Rule data (JSON), each entry sourced |
+| `src/ui/` | Screens |
+| `convex/` | Schema, auth, saved visits |
+| `tests/` | Engine tests on made-up patients |
+| `research/` | The sourced research behind every rule |
+| `offline/` | Single-file build that runs with no network |
+| `docs/` | [Architecture](docs/ARCHITECTURE.md), [Roadmap](docs/ROADMAP.md) |
 
-`AGENTS.md` and `CLAUDE.md` hold Convex's notes for coding agents; the Convex CLI expects them.
+`AGENTS.md` and `CLAUDE.md` are Convex's notes for coding agents. The Convex CLI expects them.
 
-## Where the rules come from
+## Where it stands
 
-The rules were written from a separate research step. It collected guidance with a source for every number and rule (for example the ICMR 2024 diet guide, WHO, and the Indian Diabetes Risk Score). Each plan line, band and red flag in `rules/` keeps a pointer to its research row in [research/](research/README.md). No rule has been reviewed by a doctor yet.
+This is a working demo. It uses made-up patients only, and no doctor has reviewed the rules yet. The look is being redone. The rules and the research stay as they are.
 
-All patients in tests and demos are made up and tagged synthetic.
-
-## Docs
-
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the parts fit together, what is saved where, tracing a rule to its source.
-- [docs/ROADMAP.md](docs/ROADMAP.md): what works now, what comes before real patients, and later plans.
-- [research/README.md](research/README.md): map of the research steps and files.
-
-## Before any real patient
-
-- **Login and roles:** sign-in exists; doctor and coach roles and clinic-level access do not yet.
-- **Data in India:** store patient data in an Indian region and meet Indian health-data rules.
-- **Doctor review:** a doctor checks every rule, number and plan line.
-- **Server-side checks:** rerun the rules and check approvals on the server, not only in the browser.
+Before it sees a real patient, it needs doctor review of every rule, clinic roles, data stored in India, and server-side checks. See the [Roadmap](docs/ROADMAP.md).
 
 ---
 
