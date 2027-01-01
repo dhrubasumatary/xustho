@@ -1,0 +1,8 @@
+# Step 2 · Obesity · Independent check 1
+
+**PASS** · [Risk factors](02-risk-obesity.csv) · 13/13 rows supported by Indian sources. 11 asked, 2 measured, 0 NOT FOUND. Opened both unique links and matched all 16 excerpts in context, allowing PDF line wrapping and superscript formatting.
+
+- [Endocrine Society of India, Indian Journal of Endocrinology and Metabolism, Wolters Kluwer–Medknow, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9519829/) · Read the full article directly. The Indian prevalence discussion supports age and the three urban factors. Section 5 and Table 4 support activity, caloric intake, emotional eating, medicines, endocrine conditions and genetic susceptibility. The paragraph citing 157–158 supports the sleep association. The short excerpts are traceable by locator. All 11 questions are optional history for review.
+- [Indian expert consensus, Diabetes & Metabolic Syndrome, Elsevier, 2025](https://www.cmcendovellore.org/pub/2025/revised-definition-of-obesity-in-asian-indians-living-in-india.pdf) · Table 2 on PDF p. 4 confirms both measurement rows. The abstract and p. 2 support the distinction between the earlier BMI criterion and the revised two-stage proposal. The paper reports the earlier consensus retrospectively. The CSV leaves thresholds and staging to the clinician and treats the waist measure as one component.
+
+**Material gaps** · None for Step 2. The [brief](00-brief.md) and [approved map](01-conditions.csv) remain intact. No diagnostic score, separate sleep or stress screen, treatment change or patient data. Carry the definition conflict into Step 9.

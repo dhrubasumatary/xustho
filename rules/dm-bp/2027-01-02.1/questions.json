@@ -1,0 +1,133 @@
+{
+  "_note": "Shown text for the screens. Question text is copied from research/10-questions.csv (question_text_plain). Tick labels and S01/S02 groups are from research/build/F-build-plan.md section 1b (wording from 10-questions.csv). Codes are the 11-rules.md answer codes. Draft, not medically reviewed.",
+  "common": { "none": "None of these", "notsure": "Not sure", "done": "Done", "yes": "Yes", "no": "No" },
+  "questions": [
+    { "id": "S01", "order": 1, "text": "Right now, or in the last few hours, have you had any of these?", "source": "10-questions.csv S01",
+      "ticks": [
+        { "code": "chest", "label": "Pain, pressure or discomfort in the centre of the chest" },
+        { "code": "armjaw", "label": "Pain or discomfort in the arm, left shoulder, elbow, jaw or back" },
+        { "code": "breath", "label": "Hard to breathe or short of breath" },
+        { "code": "sweat", "label": "Cold sweat" },
+        { "code": "sick", "label": "Feeling sick or vomiting" },
+        { "code": "weak1side", "label": "Sudden weakness or numbness of the face, arm or leg, mostly on one side" },
+        { "code": "confused", "label": "Confusion, or trouble speaking or understanding" },
+        { "code": "vision", "label": "Sudden trouble seeing with one or both eyes" },
+        { "code": "balance", "label": "Loss of balance" },
+        { "code": "headache2", "label": "Very bad headache with no known cause" },
+        { "code": "sevhead", "label": "Severe headache" },
+        { "code": "faint", "label": "Fainting" },
+        { "code": "dizzy+blurred+ears+nosebleed+anxious+uneven", "label": "Dizziness, blurred vision, buzzing in the ears, nosebleed, feeling very anxious, or the heart beating unevenly", "codes": ["dizzy", "blurred", "ears", "nosebleed", "anxious", "uneven"], "note": "One tick on screen; all six codes route the same (check-F task 4). The UI may send any one of them, e.g. 'dizzy'." }
+      ],
+      "fields": [ { "id": "gone", "text": "Did any of these start and then go away?", "options": ["yes", "no"] } ],
+      "groups": [
+        { "screen": "S01a", "heading": "Heart and chest", "ticks": ["chest", "armjaw", "breath", "sweat", "sick"] },
+        { "screen": "S01b", "heading": "Stroke signs", "ticks": ["weak1side", "confused", "vision", "balance", "headache2"] },
+        { "screen": "S01c", "heading": "Other", "ticks": ["sevhead", "faint", "dizzy+blurred+ears+nosebleed+anxious+uneven"], "fields": ["gone"] }
+      ] },
+    { "id": "S02", "order": 2, "text": "Right now, or in the last day or two, have you had any of these?", "source": "10-questions.csv S02",
+      "ticks": [
+        { "code": "thirst", "label": "Very thirsty" },
+        { "code": "urine", "label": "Passing urine much more than usual" },
+        { "code": "dry", "label": "Dry mouth or dry skin" },
+        { "code": "flush", "label": "Flushed face" },
+        { "code": "headache", "label": "Headache" },
+        { "code": "muscle", "label": "Stiff or aching muscles" },
+        { "code": "tired", "label": "Very tired" },
+        { "code": "sickvomit", "label": "Feeling sick or vomiting" },
+        { "code": "nokeep", "label": "Cannot keep food or drink down" },
+        { "code": "stomach", "label": "Stomach pain" },
+        { "code": "fastbreath", "label": "Fast or hard breathing" },
+        { "code": "fruity", "label": "Breath that smells fruity" },
+        { "code": "confused", "label": "Confused or not fully alert" },
+        { "code": "wtloss", "label": "Losing weight without trying" }
+      ],
+      "fields": [
+        { "id": "ketone", "text": "Has a ketone test shown high ketones?", "options": ["high", "nothigh", "nottested"], "labels": { "high": "High", "nothigh": "Not high", "nottested": "Not tested" } },
+        { "id": "sicknow", "text": "Are you sick now, for example fever, infection, flu or diarrhoea?", "options": ["yes", "no", "notsure"] }
+      ],
+      "groups": [
+        { "screen": "S02a", "heading": "Thirst and body", "ticks": ["thirst", "urine", "dry", "flush", "tired", "wtloss"] },
+        { "screen": "S02b", "heading": "Stomach and breathing", "ticks": ["sickvomit", "nokeep", "stomach", "fastbreath", "fruity"] },
+        { "screen": "S02c", "heading": "Other", "ticks": ["headache", "muscle", "confused"], "fields": ["ketone"] },
+        { "screen": "S02d", "heading": "Sick now", "ticks": [], "fields": ["sicknow"] }
+      ] },
+    { "id": "S03", "order": 3, "text": "Right now, do you feel any of these?", "source": "10-questions.csv S03",
+      "ticks": [
+        { "code": "shaky", "label": "Shaky or jittery" },
+        { "code": "hungry", "label": "Hungry" },
+        { "code": "tired", "label": "Tired" },
+        { "code": "dizzy", "label": "Dizzy, light-headed, confused or irritable" },
+        { "code": "heart", "label": "Heart beating too fast or unevenly" },
+        { "code": "noself", "label": "Unable to treat a low sugar yourself" },
+        { "code": "faintfit", "label": "Fainted or had a fit (seizure)" },
+        { "code": "glucagon", "label": "Someone has given you a glucagon rescue shot" }
+      ],
+      "full_text": "Right now, do you feel any of these? Shaky or jittery. Hungry. Tired. Dizzy, light-headed, confused or irritable. Heart beating too fast or unevenly. Also: are you unable to treat a low sugar yourself, have you fainted or had a fit (seizure), or has someone given you a glucagon rescue shot?" },
+    { "id": "S04", "order": 4, "text": "What is your age? (in complete years )", "source": "10-questions.csv S04 (CBAC wording, space kept)", "type": "number", "unit": "years", "notsure": true },
+    { "id": "S05", "order": 5, "text": "Are you female or male?", "source": "10-questions.csv S05", "options": ["F", "M", "O"], "labels": { "F": "Female", "M": "Male", "O": "Other or prefer not to say" } },
+    { "id": "S06", "order": 6, "text": "Are you pregnant now, or could you be pregnant?", "source": "10-questions.csv S06", "options": ["yes", "no", "notsure"], "skip_if": "S05 = M" },
+    { "id": "S07", "order": 7, "text": "Has a doctor ever told you that you have kidney disease or a kidney problem?", "source": "10-questions.csv S07", "options": ["yes", "no", "notsure"] },
+    { "id": "S08", "order": 8, "text": "Has a doctor ever told you that you have diabetes (high sugar)? Do you take insulin? Do you take any other medicine to lower your sugar? If yes, write its name.", "source": "10-questions.csv S08",
+      "fields": [
+        { "id": "dm", "text": "Has a doctor ever told you that you have diabetes (high sugar)?", "options": ["yes", "no", "notsure"] },
+        { "id": "ins", "text": "Do you take insulin?", "options": ["yes", "no", "notsure"] },
+        { "id": "med", "text": "Do you take any other medicine to lower your sugar? If yes, write its name.", "options": ["yes", "no", "notsure"], "free_text": "medName" }
+      ] },
+    { "id": "S09", "order": 9, "text": "Have you ever had an eating disorder, now or in the past, or been treated for one? This can happen at any weight.", "source": "10-questions.csv S09", "options": ["now", "past", "no", "notsure"], "labels": { "now": "Yes, now", "past": "Yes, in the past", "no": "No", "notsure": "Not sure" } },
+    { "id": "S10", "order": 10, "text": "Have you ever had a heart attack, heart failure, angioplasty, heart surgery or a stroke? If yes, when was it, and has your heart doctor cleared you to exercise?", "source": "10-questions.csv S10",
+      "ticks": [
+        { "code": "mi", "label": "Heart attack" },
+        { "code": "hf", "label": "Heart failure" },
+        { "code": "angio", "label": "Angioplasty" },
+        { "code": "surgery", "label": "Heart surgery" },
+        { "code": "stroke", "label": "Stroke" }
+      ],
+      "fields": [
+        { "id": "date", "text": "When was it? (month and year)", "type": "MM-YYYY or unknown" },
+        { "id": "cleared", "text": "Has your heart doctor cleared you to exercise?", "options": ["yes", "no", "notsure"] }
+      ] },
+    { "id": "M01", "order": 11, "text": "Blood pressure, measured by staff: sit relaxed, back supported, arm supported at heart level, legs uncrossed. Take two readings.", "source": "10-questions.csv M01", "type": "two readings SBP/DBP", "unit": "mmHg" },
+    { "id": "M02", "order": 12, "text": "Height and weight, measured by staff.", "source": "10-questions.csv M02", "fields": [ { "id": "heightCm", "unit": "cm" }, { "id": "weightKg", "unit": "kg" } ] },
+    { "id": "M03", "order": 13, "text": "Measurement of waist (in cm)", "source": "10-questions.csv M03 (CBAC wording)", "type": "number", "unit": "cm", "decimals": 1 },
+    { "id": "M04", "order": 14, "text": "Do you have a blood sugar result from today or the last few days? If yes: the number, whether it was fasting or at another time, and the date. If you have a recent lab report, also give HbA1c, triglycerides and HDL cholesterol.", "source": "10-questions.csv M04",
+      "fields": [ { "id": "rpg", "text": "Random glucose", "unit": "mg/dL" }, { "id": "fpg", "text": "Fasting glucose", "unit": "mg/dL" }, { "id": "a1c", "text": "HbA1c", "unit": "%" } ], "none_label": "No recent result" },
+    { "id": "T01", "order": 15, "text": "Do you smoke or consume smokeless products such as Gutka; or khaini ?", "source": "10-questions.csv T01 (CBAC wording, punctuation kept)", "options": ["never", "past", "sometimes", "daily"], "labels": { "never": "Never", "past": "Used to consume in the past", "sometimes": "Sometimes now", "daily": "Daily" } },
+    { "id": "T02", "order": 16, "text": "Do you consume Alcohol daily?", "source": "10-questions.csv T02", "options": ["no", "yes"] },
+    { "id": "T03", "order": 17, "text": "Do you undertake any physical activities for minimum of 150 minutes in a week?", "source": "10-questions.csv T03", "options": ["lt150", "ge150"], "labels": { "lt150": "Less than 150 minutes in a week", "ge150": "At least 150 minutes in a week" } },
+    { "id": "T04", "order": 18, "text": "Do you have a family history (any one of your parents or siblings) of high blood pressure, diabetes and heart disease?", "source": "10-questions.csv T04", "options": ["no", "yes"] },
+    { "id": "T05", "order": 19, "text": "Do you have a family history of diabetes? If yes, does your father or mother or both have diabetes?", "source": "10-questions.csv T05", "options": ["none", "one", "both", "notsure"], "labels": { "none": "No family history", "one": "Either parent", "both": "Both parents", "notsure": "Not sure" }, "skip_if": "S08 dm = yes" },
+    { "id": "T06", "order": 20, "text": "Do you exercise regularly?", "source": "10-questions.csv T06", "options": ["yes", "no"] },
+    { "id": "T07", "order": 21, "text": "How physically demanding is your work [occupation]?", "source": "10-questions.csv T07", "options": ["strenuous", "sedentary"], "labels": { "strenuous": "strenuous work", "sedentary": "sedentary work" }, "skip_if": "S08 dm = yes" },
+    { "id": "P01", "order": 22, "text": "Has a doctor ever told you that you have any of these?", "source": "10-questions.csv P01",
+      "ticks": [
+        { "code": "htn", "label": "High blood pressure" },
+        { "code": "chol", "label": "High cholesterol or high blood fats" },
+        { "code": "prediab", "label": "Prediabetes (sugar higher than normal but not diabetes)" },
+        { "code": "pcos", "label": "PCOS" },
+        { "code": "acan", "label": "Acanthosis nigricans (a skin sign a doctor checks)" },
+        { "code": "apnoea", "label": "Sleep apnoea" },
+        { "code": "hormone", "label": "A hormone problem" },
+        { "code": "arthritis", "label": "Arthritis or another joint problem" },
+        { "code": "asthma", "label": "Asthma" },
+        { "code": "other", "label": "Any other long-term illness" },
+        { "code": "gdm", "label": "If you have ever been pregnant: diabetes during a pregnancy" },
+        { "code": "bigbaby", "label": "If you have ever been pregnant: a baby who weighed more than 3.5 kg at birth" }
+      ] },
+    { "id": "P02", "order": 23, "text": "Please list every medicine you take now, including any for blood pressure. Which of them must be taken with food?", "source": "10-questions.csv P02",
+      "fields": [ { "id": "meds", "text": "Medicine name, dose time, with food (yes / no / not sure)" }, { "id": "bptx", "text": "On treatment for high BP?", "options": ["yes", "no", "notsure"] } ] },
+    { "id": "P03", "order": 24, "text": "In a usual week, how often do you eat or drink these? Salty snacks or salty packaged food. Extra salt added at the table. Fried or fatty food. Sweets or sugary drinks. Packaged ready-to-eat food. Fresh fruit. Vegetables. Whole grains or millets. Dal, pulses or beans.", "source": "10-questions.csv P03", "demo": "history only; F decision 8 default is skip" },
+    { "id": "P04", "order": 25, "text": "Do you eat eggs, fish, chicken or meat, or are you vegetarian? Which vegetables and fruits are easy for you to get near where you live?", "source": "10-questions.csv P04", "options": ["veg", "eggs", "nonveg"], "labels": { "veg": "Vegetarian", "eggs": "Eggs only", "nonveg": "Non-vegetarian" }, "free_text": "local" },
+    { "id": "P05", "order": 26, "text": "What physical activity do you do now, for example walking, yoga, cycling, housework or farm work? On how many days a week, and for about how many minutes each time?", "source": "10-questions.csv P05", "fields": [ { "id": "type" }, { "id": "days", "min": 0, "max": 7 }, { "id": "min", "unit": "minutes" } ] },
+    { "id": "P06", "order": 27, "text": "Does anything limit your walking or exercise? For example joint or knee pain, back pain, getting very short of breath, chest discomfort when active, or a doctor told you not to exercise.", "source": "10-questions.csv P06",
+      "ticks": [
+        { "code": "joint", "label": "Joint pain" },
+        { "code": "knee", "label": "Knee pain" },
+        { "code": "back", "label": "Back pain" },
+        { "code": "breath", "label": "Getting very short of breath" },
+        { "code": "chest", "label": "Chest discomfort when active" },
+        { "code": "docno", "label": "A doctor told you not to exercise" }
+      ] },
+    { "id": "P07", "order": 28, "text": "What are your usual work hours, and do you work shifts or nights? What time do you usually go to sleep and wake up? Is your work heavy physical work in hot conditions?", "source": "10-questions.csv P07",
+      "fields": [ { "id": "work", "type": "hh:mm-hh:mm" }, { "id": "shift", "options": ["yes", "no"] }, { "id": "sleep", "type": "hh:mm-hh:mm" }, { "id": "heat", "options": ["yes", "no"] } ] }
+  ]
+}

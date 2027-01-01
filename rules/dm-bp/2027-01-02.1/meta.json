@@ -1,0 +1,22 @@
+{
+  "condition_pack": "dm-bp",
+  "rule_version": "2027-01-02.1",
+  "status": "Draft, not medically reviewed. Every Gate 3 and Gate 4 pick is a demo default, pending doctor.",
+  "built_from": "research/11-rules.md (2027-01-01, with Gate 4 picks G4-1 to G4-3), research/10-questions.csv, research/05-dos-donts.csv, research/gate4-decisions.md",
+  "scope": "Demo scope: type 2 diabetes risk and high blood pressure only. Adults, not pregnant.",
+  "draft_label": "Draft, not medically reviewed. For your coach or doctor to check.",
+  "test_banner": "Test patients only. Do not enter a real person.",
+  "found_so_far_text": "Rules found so far",
+  "dispositions": {
+    "in_progress": { "text": "In progress", "source": "types.ts (partial visit, no tier 1 rule yet)" },
+    "plan": { "text": "Draft plan for the coach or doctor", "source": "11-rules.md section 0 step 3" }
+  },
+  "flag_levels_note": "Owner ruling 2027-01-01 19:16 IST (U6): a red flag flags, it never blocks. These were stop outcomes; now they only label a red flag's tier. Text and source kept as they were.",
+  "flag_levels": {
+    "emergency": { "text": "Emergency: call local emergency services now", "source": "11-rules.md A tier 1 heading; check-AC N7" },
+    "urgent": { "text": "Urgent: stop and refer now", "source": "11-rules.md A tier 2 heading" },
+    "out_of_scope": { "text": "Out of scope: stop version 1, refer", "source": "11-rules.md A tier 3 heading" },
+    "stop_and_refer": { "text": "Stop and refer: stop screening and planning", "source": "11-rules.md A tier 5 heading; 07 S1 \"Stop screening and planning.\"" },
+    "hold": { "text": "Hold: no automatic plan (scores still shown)", "source": "11-rules.md A tier 4 heading" }
+  }
+}

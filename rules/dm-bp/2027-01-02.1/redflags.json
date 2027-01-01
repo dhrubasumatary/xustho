@@ -1,0 +1,52 @@
+{
+  "_note": "Numbers and text only. Logic lives in src/engine/redflags.ts. Source: research/11-rules.md section A. Draft, not medically reviewed.",
+  "shared": {
+    "high_reading": { "sys_min": 140, "dia_min": 90, "source": "11-rules.md shared terms; 04-cutoffs.csv BP rows (NHM 2025, WHO 2025); 09 C16. A missing M01 counts as possibly high (07 S1)." }
+  },
+  "tier1": [
+    { "id": "E1", "s01_any": ["chest", "armjaw", "breath", "sweat", "sick"], "text": "Emergency. Do not wait for a score or BP.", "source": "07 E1 (WHO 2025), \"Do not require all symptoms.\"" },
+    { "id": "E2", "s01_any": ["weak1side", "confused", "vision", "balance", "headache2", "faint"], "text": "Emergency.", "source": "07 E2 (WHO 2025)" },
+    { "id": "E3", "needs": "E2", "s01_gone": "yes", "text": "Emergency even though symptoms passed.", "source": "07 E3 (American Stroke Association)" },
+    { "id": "E4", "s01_any": ["chest", "breath", "confused", "weak1side", "vision"], "needs_high_reading": true, "text": "Emergency. No repeat readings first.", "source": "07 E4 (MoHFW 2016 §1.6.6); 09 R05" },
+    { "id": "E5", "s01_any": ["sevhead", "dizzy", "blurred", "ears", "nosebleed", "anxious", "uneven", "sick"], "needs_high_reading": true, "text": "Emergency assessment now.", "source": "07 E5 (WHO 2025); 10-check-1.md G2 (Severe headache tick)" },
+    { "id": "E6", "s01_any": ["armjaw", "weak1side", "vision", "confused", "chest", "breath"], "sys_over": 180, "dia_over": 120, "text": "Emergency. Do not wait for BP to fall.", "source": "07 E6 (AHA 2025)" },
+    { "id": "E7", "s02_any": ["fastbreath", "confused", "sickvomit"], "text": "Emergency. Do not wait for glucose or ketones.", "source": "07 E7 (ICMR/DHR 2022); 10-questions.csv S02" },
+    { "id": "E8", "s02_any": ["nokeep", "fastbreath", "fruity"], "ketone": "high", "text": "Emergency. Any one is enough.", "source": "07 E8 (CDC 2024)" },
+    { "id": "E8a", "s02_count_of": ["thirst", "urine", "dry", "flush", "headache", "muscle", "tired", "sickvomit", "stomach"], "count_min": 2, "text": "Emergency. Overrides U5 and U7.", "source": "07 E8a (CDC 2024, \"multiple signs\"). \"Multiple\" read as two or more; pending doctor." },
+    { "id": "E9", "s03_any": ["noself", "faintfit", "glucagon"], "text": "Emergency.", "source": "07 E9 (NIDDK 2021)" },
+    { "id": "E10", "glucose_below": 55, "text": "Emergency low-glucose care.", "source": "07 E10 (CDC 2024); 09 R08" }
+  ],
+  "tier2": [
+    { "id": "U1", "sys_over": 180, "dia_over": 110, "text": "Refer now to a health centre. A recheck after 1 minute only if it does not delay referral. A coach cannot rule out organ damage.", "source": "07 U1, U3, U4; 09 R01, R03, R04" },
+    { "id": "U2", "sys_equals": 180, "dia_equals": 110, "text": "Same immediate referral at equality.", "source": "07 U2; 09 R02; gate3 R01-R03 (refer at ≥180 or ≥110)" },
+    { "id": "U5", "glucose_min_dm": 250, "glucose_min_any": 300, "text": "Stop. Urgent clinician check for ketones and illness.", "source": "07 U5 (CDC 2024); 09 R06, R07; 10-check-1.md G1" },
+    { "id": "U6a", "s03_any": ["shaky", "hungry", "tired", "dizzy", "heart"], "text": "Stop. Check glucose now. No reading or unclear: urgent help now.", "source": "07 U6a (NIDDK 2021)" },
+    { "id": "U6", "glucose_below": 70, "glucose_min": 55, "text": "Urgent low-glucose care and clinician help now.", "source": "07 U6 (CDC 2024); 09 R08" },
+    { "id": "U7", "s02_any": ["thirst", "urine", "wtloss"], "glucose_min": 200, "text": "Urgent medical assessment. Never a diagnosis from the number.", "source": "07 U7 (ICMR/DHR 2022)" }
+  ],
+  "tier3": [
+    { "id": "X1", "text": "Out of scope. Refer for pregnancy care. The referral shows both BP readings and any sugar result, as numbers with no label.", "source": "07 X1 (00-brief.md). No outside source; pending doctor. Showing the readings is Gate 4 safer pick G4-3, pending doctor." },
+    { "id": "X2", "age_below": 18, "text": "Out of scope. Refer for age-appropriate care.", "source": "07 X2; gate3 C19/R14 (adults 18 and over). Pending doctor." }
+  ],
+  "tier4": [
+    { "id": "H1", "text": "Hold diet and activity plan. Refer to clinician and renal dietitian.", "source": "07 H1; 09 R12" },
+    { "id": "H2", "text": "Hold. Refer to the prescribing clinician.", "source": "07 H2" },
+    { "id": "H3", "text": "Hold until the prescriber reviews.", "source": "07 H3; 09 R13" },
+    { "id": "H4", "text": "Hold plan and any weight-loss target. Refer.", "source": "07 H4 (NICE 2025); 09 R09" },
+    { "id": "H5", "text": "Hold. Refer to the cardiac team.", "source": "07 H5 (AHA 2024); 09 R10, R11" }
+  ],
+  "tier5": [
+    { "id": "S1", "glucose_min": 200, "p06_any": ["chest", "breath"], "text": "Stop and refer. If unsure, the rule is stop and refer.", "glucose_text": "Sugar result for the clinician (no label). No automatic plan without doctor review.", "source": "07 S1, pending doctor. Glucose line: Gate 4 safer pick G4-1 (200 = 07 U7 level, ICMR/DHR 2022), pending doctor." }
+  ],
+  "s1_reason_text": {
+    "notsure": "Answered Not sure",
+    "blank": "Left blank",
+    "s01_tick": "Symptom ticked in the last few hours",
+    "s02_tick": "Symptom ticked in the last day or two",
+    "m01_missing": "Blood pressure readings missing",
+    "m04_unclear": "Sugar result unit unclear or values conflict",
+    "p02_unclear": "Medicines unclear or BP treatment Not sure",
+    "p06": "Chest discomfort, breathlessness or Not sure on activity limits",
+    "glucose200": "Sugar 200 mg/dL or more"
+  }
+}

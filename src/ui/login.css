@@ -1,0 +1,36 @@
+.loginPage {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #f7f6f2;
+  color: #0c2118;
+  font-size: 16px;
+}
+.loginPanel {
+  width: min(100%, 440px);
+  padding: clamp(22px, 5vw, 40px);
+  background: white;
+  border: 1px solid #e3e2d9;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px #0c211808, 0 18px 50px #0c21180c;
+}
+.loginBrand { display: flex; align-items: center; gap: 11px; margin-bottom: 30px; color: #0c2118 }
+.loginBrand svg { width: 34px; height: 34px; flex: none }
+.loginBrandText { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; line-height: 1 }
+.loginBrandName { font-family: "Instrument Sans", "Inter Variable", sans-serif; font-size: 21px; font-weight: 650; letter-spacing: -.03em; color: #0c2118 }
+.loginBrandBy { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 9px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #4b5c54; white-space: nowrap }
+.loginPanel h1 { margin: 0; font-size: 30px; font-weight: 640; letter-spacing: -.035em; color: #0c2118 }
+.loginPanel p { margin: 6px 0 26px; color: #4b5c54; font-size: 15px }
+.loginPanel form, .loginPanel label { display: grid; gap: 20px; font-weight: 600 }
+.loginPanel label { gap: 7px }
+.loginPanel small { font-weight: 500; color: #4b5c54 }
+.loginPanel input { width: 100%; min-width: 0; padding: 12px; font-weight: 500; background: white; border: 1px solid #c5cbbf; border-radius: 10px; color: #0c2118 }
+.loginPanel button { width: 100%; border: none; border-radius: 10px; padding: 14px; font-weight: 600; background: #112d20; color: #f7f6f2; font-size: 15px }
+.loginPanel button:hover { background: #1e4031 }
+.loginPanel > button { margin-top: 10px; color: #112d20; background: transparent }
+.loginPanel > button:hover { background: transparent; text-decoration: underline }
+.loginPanel button:disabled { opacity: .7; cursor: wait }
+.loginPanel [role="alert"] { color: #b3261e; font-size: 15px }
+.loginFoot { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 30px; padding-top: 16px; border-top: 1px solid #e3e2d9; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #4b5c54; text-align: center; line-height: 1.6 }
+.loginFoot b { color: #0c2118; font-weight: 500 }

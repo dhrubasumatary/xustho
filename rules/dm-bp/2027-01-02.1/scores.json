@@ -1,0 +1,40 @@
+{
+  "_note": "Numbers and text only. Logic in src/engine/scores.ts. Source: research/11-rules.md section B. Each tool keeps its own bands (09 C06). No rounding rule is invented.",
+  "cbac": {
+    "source": "NCDC/MoHFW medical officer module 2017, Annexure I, PDF p. 57; 03-tools.md CBAC table; gate3 C07 (Form B)",
+    "eligible_age_min": 30,
+    "not_scored_text": "not scored (age under 30)",
+    "items": {
+      "CB-1": { "q": "S04", "max": 2, "bands": [ { "min": 30, "max": 39, "points": 0 }, { "min": 40, "max": 49, "points": 1 }, { "min": 50, "points": 2 } ] },
+      "CB-2": { "q": "T01", "max": 2, "points": { "never": 0, "past": 1, "sometimes": 1, "daily": 2 } },
+      "CB-3": { "q": "T02", "max": 1, "points": { "no": 0, "yes": 1 } },
+      "CB-4": { "q": "M03", "max": 2, "note": "Both ends of the middle band included (03-tools.md). S05 = O: not scored (F-SEXO).",
+        "F": { "low_below": 80, "mid_max": 90 },
+        "M": { "low_below": 90, "mid_max": 100 },
+        "points": { "low": 0, "mid": 1, "high": 2 } },
+      "CB-5": { "q": "T03", "max": 1, "points": { "lt150": 1, "ge150": 0 } },
+      "CB-6": { "q": "T04", "max": 2, "points": { "no": 0, "yes": 2 } }
+    },
+    "priority_above": 4,
+    "priority_text": { "yes": "above 4", "no": "4 or less, not flagged", "undecided": "undecided, clinician reviews" },
+    "priority_quote": "A score above 4 indicates that the person may be at risk (p. 57)"
+  },
+  "idrs": {
+    "source": "Mohan et al., JAPI 2005;53, p. 760 Methods and Table 1; 03-tools.md IDRS table; gate3 C09 (original 2005)",
+    "eligible_age_min": 20,
+    "not_scored_text": "not scored (age under 20)",
+    "skipped_text": "skipped (known diabetes)",
+    "items": {
+      "ID-1": { "q": "S04", "max": 30, "bands": [ { "max": 34, "points": 0 }, { "min": 35, "max": 49, "points": 20 }, { "min": 50, "points": 30 } ] },
+      "ID-2": { "q": "T05", "max": 20, "points": { "none": 0, "one": 10, "both": 20 }, "notsure": "not scored" },
+      "ID-3": { "q": "T06+T07", "max": 30, "points": { "both_active": 0, "one_active": 20, "neither": 30 } },
+      "ID-4": { "q": "M03", "max": 20, "note": "A value in a gap (F above 89 and below 90, M above 99 and below 100) is not scored, flag F-WGAP. S05 = O: not scored.",
+        "F": { "low_below": 80, "mid_max": 89, "high_min": 90 },
+        "M": { "low_below": 90, "mid_max": 99, "high_min": 100 },
+        "points": { "low": 0, "mid": 10, "high": 20 } }
+    },
+    "cut_point": 60,
+    "cut_text": { "at_or_above": "at or above 60 (study cut point)", "below": "below 60", "undecided": "undecided, clinician reviews" },
+    "cut_note": "Sensitivity 72.5%, specificity 60.1% (03-tools.md D, Table 2). The 2005 paper gives no risk labels."
+  }
+}

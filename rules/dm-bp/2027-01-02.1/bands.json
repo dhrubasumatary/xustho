@@ -1,0 +1,35 @@
+{
+  "_note": "Numbers and text only. Logic in src/engine/bands.ts. Source: research/11-rules.md section C. Bands are prompts for the clinician, never a diagnosis. Demo defaults, pending doctor.",
+  "dm": {
+    "DM-S": {
+      "text": "Suggest a sugar test.",
+      "source": "09 C04, C05, C17; gate3 picks C04, C05, C17",
+      "bmi_min": 23,
+      "waist_min": { "M": 90, "F": 80 },
+      "sys_min": 130,
+      "dia_min": 80,
+      "p01_any": ["htn"],
+      "factor_labels": { "C04": "BMI", "C05": "waist", "C17": "BP", "P01-htn": "told high blood pressure", "P02-bptx": "on BP treatment" },
+      "note": "C17 read as systolic ≥130 or diastolic ≥80; pending doctor. Skipped when S08 dm = yes."
+    },
+    "DM-F1": { "fpg_min": 100, "fpg_max": 125, "text": "Fasting sugar result. No label.", "source": "09 C13; gate3 C13" },
+    "DM-F2": { "fpg_min": 126, "text": "At or above 126. Clinician to confirm with another test.", "source": "09 C14; 04-cutoffs.csv FPG row (ICMR 2018)" },
+    "DM-A1": { "a1c_min": 5.7, "a1c_max": 6.4, "text": "In the 5.7-6.4 range. Clinician review.", "source": "09 C15" },
+    "DM-A2": { "a1c_min": 6.5, "text": "At or above 6.5. Clinician to confirm.", "source": "09 C15" }
+  },
+  "bp": {
+    "sys_min": 140,
+    "dia_min": 90,
+    "source": "09 C16; gate3 C16; 04-cutoffs.csv BP rows",
+    "BP-1": { "text": "Raised on repeat readings today. Clinician to confirm on another day." },
+    "BP-2": { "text": "One raised reading. Repeat." },
+    "BP-0": { "text": "Below 140/90 today." }
+  },
+  "flags": {
+    "F-AGE18": { "age": 18, "text": "Age 18: enters (adults 18 and over), flagged.", "source": "09 C19; gate3 C19/R14" },
+    "F-AGE20": { "age": 20, "text": "Age 20: IDRS scored, flagged.", "source": "09 C10" },
+    "F-BMI23": { "bmi": 23, "text": "BMI exactly 23.0. Clinician review. No obesity label.", "source": "09 C03; gate3 C03" },
+    "F-SEXO": { "text": "Other or prefer not to say: no waist band in CBAC or IDRS, no C05.", "source": "10-questions.csv S05" },
+    "F-WGAP": { "text": "Waist in an IDRS gap: not scored.", "source": "03-tools.md D" }
+  }
+}

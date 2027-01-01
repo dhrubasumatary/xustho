@@ -1,0 +1,15 @@
+node_modules
+dist
+.vercel
+*.log
+*.tsbuildinfo
+.env*
+*-shots/
+
+# internal notes kept local
+docs/build-log/
+docs/HOW-IT-WORKS.md
+docs/DEMO-SCRIPT.md
+research/build/audit-assumptions.md
+research/build/demo-plan-audit.csv
+research/*-v1.*
