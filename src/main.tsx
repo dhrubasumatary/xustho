@@ -32,3 +32,6 @@ const app = import.meta.env.VITE_OFFLINE === '1' ? <App /> :
 
 createRoot(document.getElementById('root')!).render(<StrictMode>{app}</StrictMode>);
 import './styles/clinic.css';
+
+import './styles/visual.css'
+import './styles/intake.css'

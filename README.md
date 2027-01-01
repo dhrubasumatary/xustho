@@ -1,12 +1,21 @@
 ﻿# Xustho (সুস্থ)
 
-A doctor in a busy OPD has a few minutes per patient. Diabetes and blood pressure advice usually ends up as one line: *eat less sugar, walk more*. Xustho turns those few minutes into a real plan.
+Xustho is a tablet-friendly consultation demo for doctors and medical counsellors. Record a synthetic patient's answers, review screening results, edit a draft plan and export the approved guidance.
 
-The doctor asks the questions on the tablet and taps the answers. Xustho scores the risk, marks anything the doctor should look at, and drafts a diet and exercise plan built from what this patient eats, how they work and how they live. The doctor edits it, approves it and hands it over.
+**Synthetic cases only.** The rules have outstanding clinical and evidence reviews. Do not enter real patient information or use the output for treatment or training.
 
-**[Live demo](https://xustho-demo.vercel.app)**, sign in with `demo` / `xustho-demo-2027`. It comes with three sample visits.
+[Open the hosted demo](https://xustho-demo.vercel.app) and create a separate test account. Anyone using the same account can access its saved visits.
 
-![Approved plan](docs/plan.png)
+[View a patient chart](docs/example-chart.pdf) · [Clinical review status](research/demo-rechecks.md) · [Architecture](docs/ARCHITECTURE.md)
+
+![A synthetic consultation showing scores, readings and the approved patient chart](docs/plan.png)
+
+## Try a consultation
+
+1. Start a blank visit or choose a practice case. Review symptoms, measurements, history, food habits and activity.
+2. Inspect flags, scores and the patient profile. Correct answers, check recommendation sources, and edit or remove guidance before approval.
+3. Approve the plan and confirm the save status. Use **Past visits** to reopen a saved consultation.
+4. When active patient guidance exists, **Download PDF** exports the diet, exercise and habit sections that apply. **Share PDF** opens the device's file picker for sharing where supported. Choose WhatsApp or email, or attach the download manually. The optional phone simulation does not send messages.
 
 ## How it works
 
@@ -14,16 +23,11 @@ The doctor asks the questions on the tablet and taps the answers. Xustho scores 
 answers  ->  rule engine  ->  scores + flags + plan lines  ->  doctor edits  ->  approved visit
 ```
 
-- **The rules are data, not code.** Questions, score bands, red flags and plan lines live in versioned JSON under `rules/`. If a number changes, the JSON changes and the code stays the same.
-- **Every rule has a source.** Each plan line and cut point points back to a row in `research/`, and that row cites the guideline it came from: the ICMR diet guide, WHO, the Indian Diabetes Risk Score, CBAC and others.
-- **The engine is pure.** `src/engine/` takes answers and returns results. It has no UI and no network, so it runs and is tested on its own.
-- **The doctor decides.** Red flags show up for the doctor and never stop the visit. Every patient gets a draft plan, and nothing is final until the doctor approves it.
+- **Versioned decisions.** JSON packs in `rules/` define questions, scores, flags and recommendations. TypeScript in `src/engine/` applies them and contains additional decision logic and thresholds. Review both when changing a rule.
+- **Evidence review.** Source references link decisions to research rows. Some items await independent or physician review. See [demo rechecks](research/demo-rechecks.md).
+- **Clinician review.** A flag remains visible while the consultation continues. Exclusions can leave a draft with no patient guidance. Physician edits require separate review because the app cannot verify free text.
 
-This version covers adults with type 2 diabetes risk or high blood pressure. It uses 28 questions, 25 red flags and about 50 sourced plan lines.
-
-## Stack
-
-[Vite](https://vite.dev) + [React](https://react.dev) 19 + TypeScript. [Convex](https://www.convex.dev) saves visits, and [Convex Auth](https://docs.convex.dev/auth/convex-auth) handles sign-in. [Vercel](https://vercel.com) hosts it, and [Vitest](https://vitest.dev) runs the tests.
+The demo covers screening for type 2 diabetes risk and high blood pressure in non-pregnant adults.
 
 ## Run it
 
@@ -41,26 +45,35 @@ npm run build                             # type check + production build
 npx tsc --noEmit -p convex/tsconfig.json  # type check Convex functions
 ```
 
+## Offline walkthrough
+
+Build a standalone HTML file without a login or cloud storage. The browser test needs Chrome or a path to a Chromium executable in `CHROME_PATH`.
+
+```sh
+npm run build:offline
+npm run test:offline
+```
+
+Open `offline/xustho-offline.html` in a browser. Where local storage is available, the file retains up to 30 recent approved visits in that browser. Clearing browser data can remove them.
+
 ## Where things are
 
 | Path | What |
 | --- | --- |
 | `src/engine/` | Rule engine |
-| `rules/dm-bp/<version>/` | Rule data (JSON), each entry sourced |
+| `rules/dm-bp/<version>/` | Versioned JSON rule packs |
 | `src/ui/` | Screens |
 | `convex/` | Schema, auth, saved visits |
 | `tests/` | Engine tests on made-up patients |
-| `research/` | The sourced research behind every rule |
+| `research/` | Research, source references and open checks |
 | `offline/` | Script that packs the app into one HTML file that runs with no network |
 | `docs/` | [Architecture](docs/ARCHITECTURE.md), [Roadmap](docs/ROADMAP.md) |
 
 `AGENTS.md` and `CLAUDE.md` are Convex's notes for coding agents. The Convex CLI expects them.
 
-## Where it stands
+## Release checks
 
-This is a working demo. It uses made-up patients only, and no doctor has reviewed the rules yet. The look is being redone. The rules and the research stay as they are.
-
-Before it sees a real patient, it needs doctor review of every rule, clinic roles, data stored in India, and server-side checks. See the [Roadmap](docs/ROADMAP.md).
+See the [blank consultation walkthrough](docs/UX-REVIEW.md) for the interaction audit and device checks. The checks workflow runs the test suite, type-checks Convex and builds the web app. Deployment is separate. Passing these checks does not establish clinical validity. See [the roadmap](docs/ROADMAP.md) for prerequisites before real patient use.
 
 ---
 

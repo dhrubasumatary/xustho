@@ -1,0 +1,79 @@
+@media screen{
+#root .chart .historyGrid,#root .chart .qpart{max-width:830px;margin-inline:auto}
+.historyGrid h1,.historyGrid h2{font-size:18px;margin:8px 0;letter-spacing:-.025em}
+.historyItem{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid #dbe5df;font-size:15px;line-height:1.32;font-weight:510}
+#root .chart .historyItem .choice-row{flex:none;gap:3px;margin:7px 0}
+#root .chart .historyItem .answer{min-width:48px;padding:6px 10px}
+#root .chart .checkText{display:none}
+#root .chart button.answer[aria-pressed=true]{background:#155745;color:white;border-color:#155745}
+#root .chart .historyGrid+.qpart{margin-top:18px}
+#root .chart :is(.moveTypes,.minuteOptions,.days) .answer[aria-pressed=true]{background:#155745;color:white}
+#root .chart .activityName input{width:100%;max-width:510px;margin-bottom:15px}
+#root .chart .minuteRow{display:flex;align-items:center;gap:8px;max-width:510px}
+#root .chart .minuteOptions{flex:1}
+#root .chart .minuteRow input{width:77px;padding:6px;font-size:14px}
+#root .chart .subtotal{font-size:14px;color:#225345;font-weight:600;margin:0 0 10px}
+#root .clock{display:grid;grid-template-columns:1fr 1fr;max-width:420px;gap:8px}
+#root .timePresets{display:flex;grid-column:1/-1;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+#root .timePresets button{flex:1;border:1px solid #c2d5cc;background:white;font-size:14px;min-height:40px;border-radius:9px;color:#215648;font-weight:540}
+#root .chart .clock label input{width:100%;min-width:0}
+#root .clock legend{font-size:17px;font-weight:600}
+#root .index button[data-visited=true]::after{content:'•';padding-left:6px;color:#387d64}
+#root .chart .tick .art,#root .chart .produce .art{clip-path:inset(4%)}
+#root .chart .qpart .choice-row{align-items:stretch}
+#root .chart .qpart input:focus-visible{outline:2px solid #14634e;outline-offset:2px}
+#root .chart :is(input,button){scroll-margin-block:14px}
+#root .chart .qpart .tick:focus-visible{outline:2px solid #14634e}
+@media(max-width:720px){
+#root .chart{padding:14px}
+#root .chart .qpart .ticks{display:block}
+#root .chart .qpart .tick{width:100%;display:flex;min-height:46px;padding:5px 2px;gap:7px;border:0;border-radius:0;border-bottom:1px solid #e2e9e4;background:#fff;font-size:14px}
+#root .chart .qpart .tick.selected{border-radius:6px;background:#e2f1ea}
+#root .chart .qpart .tick .art{width:35px;height:35px;flex:0 0 35px}
+#root .chart .qpart .tick .box{margin-right:4px}
+#root .chart .qpart .sub{margin:10px 0 4px}
+#root .chart .qpart .q{font-size:18px;margin:0 0 10px}
+#root .chart .qpart .none-row{margin:7px 0}
+#root .chart .qpart{margin-bottom:11px}
+#root .chart .historyItem .answer{padding:6px 8px;min-width:40px;font-size:13px;border-radius:7px}
+#root .chart .historyItem{font-size:14px;gap:4px;padding:4px 0}
+#root .chart .historyGrid h1{margin-top:0}
+#root .chart .historyItem .choice-row{margin:4px 0}
+#root .chart .qpart .prompt{font-size:15px}
+#root .chart .qpart .choice-row{margin:6px 0;gap:5px}
+#root [data-topic=food] .chart .choice-row .answer{padding:7px 4px;font-size:13px;flex:1}
+#root [data-topic=food] .chart .choice-row .art{display:none}
+#root .chart .produce{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#root .chart .produce button{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;column-gap:4px;row-gap:0;min-height:56px;padding:5px;text-align:left;justify-items:start;border-radius:9px;line-height:1.2}
+#root .chart .produce .art{grid-row:1/3;width:36px;height:36px}
+#root .chart .produce span:not(.art){font-size:13px;align-self:end}
+#root .chart .produce small{align-self:start;font-size:11px}
+#root .chart .produce button:not(:has(small)) span:not(.art){grid-row:1/3;align-self:center}
+#root .chart .produce [aria-pressed=true]::after{display:none}
+#root .chart .moveTypes .art{width:33px;height:33px}
+#root .chart .days{grid-template-columns:repeat(8,1fr);gap:3px}
+#root .chart .moveTypes,#root .chart .days,#root .chart .minuteOptions{margin:5px 0 10px}
+#root .chart .minuteRow{gap:5px}
+#root .chart .minuteRow input{width:64px;margin-bottom:4px}
+#root .chart .activityName input{margin-bottom:9px}
+#root .chart .clock{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+#root .chart .qpart .timePresets button{font-size:13px}
+#root .workspace .bar button{font-size:13px;padding:9px}
+}
+@media(max-width:360px){
+#root .chart .historyItem{flex-wrap:wrap}
+#root .chart .days{grid-template-columns:repeat(4,1fr)}
+}
+}
+#root .answerSummary{display:flex;justify-content:space-between;width:100%;border:none;background:#e8f3ee;color:#164534;border-radius:9px;font-size:14px;font-weight:550;padding:13px;text-align:left}
+#root .answerSummary span{text-decoration:underline}
+@media(max-width:720px){
+ #root [data-topic=history] .chart .qpart .choice-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #root [data-topic=history] .chart .qpart .choice-row button{min-width:0;padding:6px 2px;font-size:13px}
+ #root [data-topic=conditions] .chart .qpart .ticks{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #root [data-topic=conditions] .chart .qpart .tick{font-size:13px;line-height:1.3;min-height:60px;border-radius:8px;border:1px solid #dee7e0;padding:6px;align-items:flex-start;gap:5px}
+ #root [data-topic=conditions] .chart .tick .box{display:none}
+ #root [data-topic=conditions] .chart .tick .art{width:29px;height:29px;flex-basis:29px}
+ #root [data-topic=conditions] .chart .qpart .tick.selected{box-shadow:inset 0 0 0 2px #155745}
+ #root [data-topic=conditions] .chart .tick.selected:after{content:'✓';position:absolute;bottom:3px;left:13px;color:#155745;font-size:17px}
+}

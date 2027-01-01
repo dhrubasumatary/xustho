@@ -43,9 +43,9 @@ export function SavedVisitView({ row, off, onEdit }: { row: Full | null | undefi
     <p className="body-2">{when(row.createdAt)} · {u.v.S04??'Unknown age'} · {SEX[u.v.S05]??'Unknown sex'}</p>
     <ReviewSwitch flagged={row.result.red_flags.length>0}/>
     <div className="plan-grid"><aside className="summary"><ResultView r={row.result} u={u}/><About r={row.result} u={u}/></aside>
-    <div className="plan-col"><h2>Patient guidance</h2>
+    <div className="plan-col"><h2>Diet &amp; exercise chart</h2>
+    <Delivery urgent={row.result.red_flags.some(h=>h.tier===1)} lines={(row.approvedPlan?.lines??[]).filter(l=>l.audience==='person')} flagged={row.result.red_flags.length>0} phone={phone} setPhone={setPhone}/>
     {row.approvedPlan && <button className="small-link" onClick={()=>downloadReview(reviewText(row.result,row.approvedPlan!,true,row.result.change_reason))}>Download clinician review (.txt)</button>}
-    <Delivery lines={(row.approvedPlan?.lines??[]).filter(l=>l.audience==='person')} flagged={row.result.red_flags.length>0} phone={phone} setPhone={setPhone}/>
     {row.doctorNote && <p>Private clinician note · {row.doctorNote}</p>}
     </div></div>
   </section>

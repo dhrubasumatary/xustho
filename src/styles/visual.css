@@ -1,0 +1,245 @@
+/* Shared identity, type and surfaces. Keep clinical safety colours separate. */
+@media screen {
+  :root {
+    --forest:#103d36;
+    --accent:#126354;
+    --ink:#142f2d;
+    --muted:#536965;
+    --line:#d9e2dd;
+    --paper:#f3f6f4;
+    --action:var(--forest);
+    --action-press:#092f29;
+    --text:var(--ink);
+    --text-2:var(--muted);
+    --border:var(--line);
+    --input-border:#bccdc6;
+    --type:"Inter Variable","Segoe UI",sans-serif;
+    --display:"Instrument Sans",var(--type);
+    --editorial:Georgia,"Times New Roman",serif;
+  }
+  #root *,#root button,#root input,#root select {
+    font-family:var(--type);
+    scrollbar-color:#b8c9c2 transparent;
+  }
+  #root :is(h1,h2,h3,.result-value) {font-family:var(--display)}
+  #root :is(h1,h2,h3,legend) {text-wrap:pretty}
+  #root button:focus-visible,#root summary:focus-visible,#root input:focus-visible,
+  #root textarea:focus-visible,#root select:focus-visible {outline:3px solid #247f8f;outline-offset:2px}
+  #root .primary,#root .chartButtons .saveChart,#root .loginPanel form button {
+    background:var(--forest);
+    color:#fff;
+    font-weight:590;
+    border:1px solid var(--forest);
+    border-radius:9px;
+  }
+  #root .primary:hover,#root .chartButtons .saveChart:hover,#root .loginPanel form button:hover {
+    background:var(--accent);
+    border-color:var(--accent);
+  }
+  #root .primary:disabled,#root .chartButtons button:disabled {opacity:.58}
+  #root .strip {
+    --stem:#fff;
+    --leaf:#c7df87;
+    background:var(--forest);
+    color:white;
+    border:none;
+    gap:16px;
+  }
+  #root .strip .brandName,#root .loginBrandName {
+    font:700 18px/1 var(--display);
+    text-transform:uppercase;
+    letter-spacing:.075em;
+  }
+  #root .strip .brandName,#root .strip .account,#root .strip .strip-who {color:white}
+  #root .strip .brandBy,#root .loginBrandBy {
+    font:500 10px/1.2 var(--type);
+    text-transform:none;
+    letter-spacing:.015em;
+  }
+  #root .strip .brandBy,#root .strip .strip-stage,#root .strip .chip,
+  #root .strip .account button {color:#d4e7df}
+  #root .strip .brand svg {width:34px;height:34px}
+  #root .strip .brand:focus-visible,#root .strip button:focus-visible {outline-color:#e1f3a8}
+  #root .strip .account {font-size:13px;gap:9px}
+  #root .strip .account b {background:#cfe1a3;color:#133e35;font-size:12px}
+  #root .strip .strip-back {
+    border:1px solid #ffffff42;
+    border-radius:8px;
+    color:#fff;
+    background:transparent;
+    font-size:13px;
+    min-height:38px;
+  }
+  #root .strip .strip-back:hover {background:#ffffff16;border-color:#ffffff70}
+  #root .strip .chip-note {color:var(--ink)}
+  #root .strip .flag-dot {
+    background:#fff0e7;
+    color:#8f210e;
+    font-size:13px;
+    font-weight:650;
+    border-radius:6px;
+    padding:5px 8px;
+  }
+  #root .strip progress::-webkit-progress-value {background:#b7d76b}
+  #root .strip progress::-webkit-progress-bar {background:#315b54}
+  #root .strip progress::-moz-progress-bar {background:#b7d76b}
+  #root .loginPage {background:linear-gradient(180deg,var(--forest) 0 34%,var(--paper) 34%)}
+  #root .loginPanel {
+    max-width:428px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 16px 55px #18372f14;
+  }
+  #root .loginPanel h1,#root .lobby h1 {
+    font:400 clamp(34px,3.8vw,50px)/1.12 var(--editorial);
+    color:var(--forest);
+    letter-spacing:-.045em;
+  }
+  #root .loginPanel h1 {font-size:36px}
+  #root .loginPanel label {font-size:14px}
+  #root .loginPanel .loginFoot,#root .siteFoot {
+    font:450 12px/1.5 var(--type);
+    text-transform:none;
+    letter-spacing:0;
+    color:var(--muted);
+  }
+  #root .page .lobby {margin:clamp(14px,5vh,70px) auto 0;max-width:920px}
+  #root .lobby .desk {align-items:center;padding:0 0 24px;border-bottom:1px solid #cddbd4}
+  #root .deskActions .primary,#root .deskActions .pastLink {padding:12px 21px;font-size:15px}
+  #root .deskActions .pastLink {color:var(--forest);background:transparent;border-color:#93aca1}
+  #root .deskActions .pastLink:hover {background:#fff}
+  #root .lobby .continue,#root .lobby .ask {border:1px solid #bed4ca;background:#e4f0eb;border-radius:12px}
+  #root .lobby .rowtitle h2 {font:650 22px/1.2 var(--display);letter-spacing:-.025em}
+  #root .lobby .bottom>p {color:var(--muted);line-height:1.45;font-size:14px}
+  #root .lobby .profiles {
+    padding:0;
+    margin-top:9px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 6px 18px #1c403805;
+  }
+  #root .profiles .case {min-height:90px;padding-right:20px}
+  #root .profiles .case:hover,#root .profiles .case .answer:hover {background:#f6faf8}
+  #root .case .answer .art {clip-path:circle(48%);width:58px}
+  #root .case .answer span:not(.art) {font-size:13px;color:var(--muted);line-height:1.55}
+  #root .profiles .case .answer b {color:var(--ink);font-size:16px;font-weight:620;letter-spacing:-.015em}
+  #root .profiles .case .answer .openVisit {font-size:14px;font-weight:600;color:var(--accent)}
+  #root .profiles .case .fast {
+    border:1px solid var(--line);
+    border-radius:8px;
+    color:var(--forest);
+    background:white;
+    font-size:14px;
+    font-weight:550;
+    padding:10px 14px;
+    min-height:42px;
+  }
+  #root .profiles .case .fast:hover {border-color:var(--accent)}
+  #root .lobby .more>summary,#root .small-link {font-size:14px;font-weight:550;color:var(--accent);text-underline-offset:3px}
+  #root .small-link:hover {color:var(--forest)}
+  #root .siteFoot {border-color:var(--line);padding-top:16px}
+  #root .planTitle h1 {font-size:26px;letter-spacing:-.03em}
+  #root .plan-grid .summary,#root .plan-grid .plan-col {border-radius:12px}
+  #root .plan-grid .summary {background:#fbfcfa}
+  #root .plan-grid .summary .card {background:none}
+  #root .plan-grid .summary .result-line {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:3px 12px;
+    align-items:baseline;
+    padding:10px 0;
+  }
+  #root .summary .result-line .result-unit {grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.4}
+  #root .plan-grid .summary .result-value {font:650 23px/1.2 var(--display);font-variant-numeric:tabular-nums;color:var(--accent)}
+  #root .summary .result-line .result-label {font-size:14px;line-height:1.4}
+  #root .plan-grid .summary .sub,#root .plan-grid .plan-col h2 {font-size:20px;color:var(--forest)}
+  #root .plan-grid .plan-col h2 {margin:0 0 10px}
+  #root .chapter {gap:4px;padding:6px 0 11px}
+  #root .chapter button {font-size:13px;min-height:38px;font-weight:550}
+  #root .chapter button[aria-pressed=true] {background:var(--forest);color:white}
+  #root .plan-grid .advice .body {font-size:15px;line-height:1.5;font-weight:500}
+  #root .plan-grid .advice .because summary {font-weight:450;font-size:13px;color:var(--muted);line-height:1.45}
+  #root .direct button {font-size:14px;min-height:40px}
+  #root .direct button+button:hover {background:#fbefea}
+  #root .plan-grid .bottom.approval {border-color:var(--line)}
+  #root .chartCopy {margin:0 0 16px}
+  #root .chartCopy p[role=status] {color:var(--muted);font-size:13px;line-height:1.45}
+  #root .chartPart h3 {
+    padding:7px 10px;
+    background:#e5f1e9;
+    border-radius:8px;
+    color:var(--forest);
+    font:640 19px/1.25 var(--display);
+    letter-spacing:-.015em;
+    margin:18px 0 0;
+  }
+  #root .chartPart:nth-of-type(2) h3 {background:#e6eff4;color:#254963}
+  #root .chartPart:nth-of-type(3) h3 {background:#f4ecde;color:#674720}
+  #root .chartPart h3 .art {clip-path:circle(46%);width:32px;height:32px}
+  #root .chartPart dl div {
+    grid-template-columns:minmax(96px,24%) minmax(0,1fr);
+    gap:16px;
+    align-items:baseline;
+    padding:11px 10px;
+    border-bottom:1px solid var(--line);
+  }
+  #root .chartPart dl div:last-child {border:none}
+  #root .chartPart dt {font-weight:560;color:#415f54;line-height:1.45}
+  #root .chartPart dd {line-height:1.46;font-size:15px;color:var(--ink)}
+  #root .chartPart strong {margin-top:6px}
+  @media(min-width:721px) and (max-width:960px) {
+    #root .plan-grid .advice {display:block}
+  }
+  @media(max-width:850px) {
+    #root .strip {gap:7px 10px}
+    #root .strip .brandName,#root .strip:has(.strip-back) .brandName {font-size:15px}
+    #root .strip .brand svg {width:28px;height:28px}
+    #root .strip .brandBy {font-size:9px}
+    #root .strip .account {font-size:12px;gap:6px}
+    #root .strip .strip-back {font-size:12px}
+    #root .strip .flag-dot {font-size:12px;padding:5px 7px}
+    #root .strip .strip-who {font-size:12px}
+  }
+  @media(max-width:720px) {
+    #root .planTitle h1 {font-size:21px}
+    #root .plan-grid .chapter {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px 0}
+    #root .plan-grid .chapter button {font-size:13px;text-align:center;line-height:1.2;padding:7px 4px}
+    #root .plan-grid .chapter button:only-child {grid-column:1/-1}
+    #root .plan-grid .advice {padding:12px 0 5px}
+    #root .plan-grid .advice .direct {justify-content:flex-end}
+    #root .plan-grid .chartPart dl div {padding:10px 3px;grid-template-columns:29% minmax(0,1fr);gap:12px}
+    #root .chartPart dt {font-size:13px;overflow-wrap:anywhere}
+    #root .chartPart h3 {margin-top:14px;padding:5px 8px}
+    #root .chartPart dd {font-size:15px}
+    #root .chartButtons button {font-size:13px}
+    #root .switch {background:#e0e9e4}
+    #root .switch button {color:var(--forest)}
+  }
+  @media(max-width:640px) {
+    #root .lobby .desk {padding-bottom:18px}
+    #root .lobby .bottom {padding-top:0}
+    #root .deskActions .primary,#root .deskActions .pastLink {font-size:14px;padding:10px 8px}
+    #root .profiles .case {padding-right:9px;min-height:78px}
+    #root .profiles .case .answer {gap:8px;padding:10px 8px}
+    #root .profiles .case .answer b {font-size:14px}
+    #root .profiles .case .answer span:not(.art) {font-size:12px}
+    #root .profiles .case .answer .art {width:42px}
+    #root .profiles .case .fast {padding:9px 8px;font-size:12px}
+    #root .siteFoot {font-size:11px}
+  }
+  @media(max-width:480px) {
+    #root .strip .account b {display:none}
+    #root .strip .account button {font-size:12px}
+    #root .strip:has(.strip-back) .brandText {display:none}
+    #root .strip:has(.strip-back) .brand {min-width:34px}
+    #root .strip .chip {font-size:13px}
+    #root .strip .strip-who {max-width:100%;flex:1 1 90px}
+  }
+  @media(max-width:360px) {
+    #root .profiles .case .answer .art {display:none}
+    #root .planTitle h1 {font-size:18px}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #root .strip progress::-webkit-progress-value {transition:none}
+  }
+}

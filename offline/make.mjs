@@ -20,6 +20,7 @@ const style = readFileSync(join(dir, css[1]), 'utf8')
 // A literal "</script" inside the code would end the inline tag early.
 const code = readFileSync(join(dir, js[1]), 'utf8').replace(/<\/script/gi, '<\\/script');
 
+if (!code.trim()) throw new Error('Empty app script. Refusing to replace the offline file.')
 html = html
   .replace(css[0], () => `<style>${style}</style>`)
   .replace(js[0], () => `<script type="module">${code}</script>`);

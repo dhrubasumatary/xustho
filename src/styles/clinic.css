@@ -258,3 +258,57 @@ body,#root *,#root input,#root select,#root button{font-family:"Instrument Sans"
 #root .account{font-size:11px}
 }
 }
+@media screen{
+#root .chartCopy{margin:14px 0 22px}
+.chartButtons{display:flex;gap:9px;flex-wrap:wrap}
+#root .chartButtons button{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:44px;border-radius:9px;border:1px solid #a2baaa;background:white;color:#153c29;font-weight:600;font-size:14px;padding:9px 16px}
+#root .chartButtons .saveChart{background:#183f2d;color:white;border-color:#183f2d}
+#root .chartButtons button:hover{background:#295a41;color:white}
+.chartButtons svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#root .chartCopy p{font-size:13px;color:#53665a;margin:8px 0 12px}
+#root .chartCopy .alertCopy,.chartPart strong{display:block;color:#843716;background:#fff3e7;font-size:14px;font-weight:580;line-height:1.45;padding:9px 12px;border-left:3px solid #b96233}
+#root .chartPart h3{display:flex;gap:10px;align-items:center;font-size:20px;letter-spacing:-.035em;font-weight:650;margin:16px 0 4px;color:#153c29}
+#root .chartPart .art{width:36px;height:36px}
+.chartPart dl{margin:0}
+.chartPart dl div{display:grid;grid-template-columns:27% 1fr;gap:14px;border-bottom:1px solid #e1e5dc;padding:10px 2px}
+.chartPart dt{font-size:14px;color:#476254;font-weight:600}
+.chartPart dd{font-size:16px;margin:0;line-height:1.4;overflow-wrap:anywhere}
+#root .mock summary{margin-top:22px;font-size:14px;color:#465d50}
+@media(max-width:540px){
+.chartPart dl div{grid-template-columns:30% 1fr;gap:10px}
+.chartPart dt{font-size:13px}
+.chartPart dd{font-size:15px}
+#root .chartButtons button{flex:1;padding:9px 8px}
+}
+}
+@media screen{
+#root .openSections{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;line-height:1.35;background:#fff;border:1px solid #cad0c5;color:#143425;min-height:42px;text-align:left;border-radius:9px;padding:9px 12px}
+#root .visitTools .openSections{width:100%}
+#root .openSections svg{flex:none}
+#root .sectionsDialog{position:fixed;width:min(580px,94vw);max-height:83dvh;margin:auto;background:#fff;color:#122b20;border:none;padding:0;border-radius:18px;box-shadow:0 18px 65px #081a1340;overscroll-behavior:contain;text-align:left}
+.sectionsDialog::backdrop{background:#0c221a66}
+#root .sectionsDialog>div{padding:0 20px 20px}
+#root .sectionsDialog header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:8px 0;background:white;border-bottom:1px solid #dae2d7}
+#root .sectionsDialog h2{font-size:21px;margin:0;letter-spacing:-.03em}
+#root .sectionsDialog h3{grid-column:1/-1;font-size:13px;font-weight:650;color:#536b59;margin:16px 10px 5px}
+#root .sectionsDialog section{display:grid;grid-template-columns:1fr 1fr}
+#root .sectionsDialog button{font-size:14px;color:#193a28;background:transparent;min-height:42px;border:none;text-align:left;padding:8px 10px;border-radius:8px}
+#root .sectionsDialog button:is(:hover,[aria-current]),#root .openSections:hover{background:#edf2e4}
+#root .chart :is(.minuteOptions,.days,.moveTypes){display:grid;gap:6px;grid-template-columns:repeat(5,1fr);max-width:510px;margin:8px 0 12px}
+#root .chart .days{grid-template-columns:repeat(8,1fr)}
+#root .chart .moveTypes{grid-template-columns:repeat(3,1fr)}
+#root .chart :is(.moveTypes,.minuteOptions,.days) button{display:flex;justify-content:center;min-width:0;padding:6px 2px;font-size:14px;margin:0}
+#root .chart .moveTypes button{flex-direction:column;align-items:center;gap:4px}
+#root .chart .moveTypes .art{width:42px;height:42px;margin:0}
+#root .chart :is(.days,.minuteOptions,.moveTypes) button[aria-pressed=true]{background:#19442f;color:#fff}
+@media(max-width:600px){
+#root .sectionsDialog section{grid-template-columns:1fr}
+#root .planTitle .openSections{font-size:13px}
+#root .chart .days{grid-template-columns:repeat(4,1fr)}
+#root .chart .moveTypes button{font-size:12px}
+}
+}
+@media screen and (max-width:850px){
+#root .strip:has(+main .workspace) .strip-stage{display:none}
+#root .chart .moveTypes .art{clip-path:inset(1px 2px)}
+}

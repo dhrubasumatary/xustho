@@ -1,7 +1,7 @@
 import { PLAN_VERSION } from '../engine/evaluate'
 import { Mark, DemoPhone, Delivery } from './Consult';
 import { Art, Report, LocalPicker } from './Art';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { rules } from '../engine';
 import type { Answers, EvalResult, Plan, PlanLine } from '../engine/types';
 import {
@@ -167,14 +167,18 @@ export default function App({accountId,onSignOut}:{accountId?:string;onSignOut?:
   });
 
   /** Next on the patient screen or a topic page. Marks every question on it as answered or left blank. */
-  const nextFrom = (id: string) => {
+  const nextFrom = (id: string, review=false) => {
     const ids = id === 'patient' ? ['patient'] : pageScreens(PAGES.find((p) => p.id === id)!, u);
     setV((p) => ({ ...p, ui: { ...p.ui, done: [...new Set([...p.ui.done, ...ids])] } }));
     const i = id === 'patient' ? -1 : PAGES.findIndex((p) => p.id === id);
+    if (review) return go('plan');
     if (i + 1 < PAGES.length) go('page', PAGES[i + 1].id);
     else go('plan');
   };
 
+  const lastList=page && ['events','conditions','limits','now','symptoms','recent'].includes(page.id)?page.screens.at(-1):undefined
+  const quickNext=page && lastList && u.t[lastList]===undefined && !u.done.includes('P07') && page.screens.slice(0,-1).every(id=>!!u.t[id]&&u.t[id]?.length)
+    ? ()=>nextFrom(page.id):undefined
   const back = () => {
     const s = v.screen;
     if (s === 'patient' || s === 'past') return go('start');
@@ -300,21 +304,19 @@ export default function App({accountId,onSignOut}:{accountId?:string;onSignOut?:
             <nav className="index" aria-label="Consultation sections">
               {PAGES.map((p,i)=><div key={p.id}>
                 {stages.some(x=>x.start===i)&&<strong>{stages.find(x=>x.start===i)?.title}</strong>}
-                <button aria-current={page===p?'step':undefined} onClick={()=>go('page',p.id)}>{p.title}</button>
+                <button aria-current={page===p?'step':undefined} data-visited={pageScreens(p,u).every(id=>u.done.includes(id))} onClick={()=>go('page',p.id)}>{p.title}</button>
               </div>)}
             </nav>
             <div className="visitTools">
-              <select aria-label="Jump to section" value={page.id} onChange={e=>go('page',e.target.value)}>
-                {PAGES.map((p,i)=><option value={p.id} key={p.id}>{i+1}. {p.title}</option>)}
-              </select>
+              <Navigator label={(pageIdx+1)+' / '+PAGES.length+' · '+page.title} current={page.id} onGo={id=>id==='patient'?go('patient'):go('page',id)}/>
             </div>
             <div key={page.id} className="chart">
             {(page.id==='lab'||page.id==='meds') && <Report prescription={page.id==='meds'}/>}
-            {['family','history'].includes(page.id)&&<h1 className="topicTitle">{page.title}</h1>}
-            {pageScreens(page, u).map((id) => <QuestionScreen key={id} id={id} u={u} setVal={setVal} setTicks={setTicks} />)}
+            {page.id==='family'&&<h1 className="topicTitle">{page.title}</h1>}
+            {pageScreens(page, u).map((id) => <QuestionScreen afterNone={id===lastList?quickNext:undefined} key={id} id={id} u={u} setVal={setVal} setTicks={setTicks} />)}
             </div>
             <div className="bottom bar">
-              {u.done.includes('P07') && pageIdx+1<PAGES.length && <button className="answer" onClick={()=>go('plan')}>Return to plan</button>}
+              {u.done.includes('P07') && pageIdx+1<PAGES.length && <button className="answer" onClick={()=>nextFrom(page.id,true)}>Return to plan</button>}
               <button className="primary" onClick={() => nextFrom(page.id)}>{pageIdx + 1 < PAGES.length ? 'Next · '+PAGES[pageIdx+1].title+' →' : 'Review plan'}</button>
             </div>
           </section>
@@ -328,11 +330,7 @@ export default function App({accountId,onSignOut}:{accountId?:string;onSignOut?:
             </section>}
             <div className="planTitle">
               <h1 className="q">{v.approved?'Approved plan':'Plan review'}</h1>
-              <select aria-label="Review answers" value="" onChange={e=>e.target.value==='patient'?go('patient'):go('page',e.target.value)}>
-                <option value="" disabled>Edit visit details</option>
-                <option value="patient">Patient</option>
-                {PAGES.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}
-              </select>
+              <Navigator label="Edit visit details" onGo={id=>id==='patient'?go('patient'):go('page',id)}/>
             </div>
             {v.editOf && <p className="body-2">Changes will be saved as a new visit.</p>}
             <ReviewSwitch key={String(v.approved)}/>
@@ -344,8 +342,8 @@ export default function App({accountId,onSignOut}:{accountId?:string;onSignOut?:
                 {!!unanswered.length && <button className="answer" onClick={()=>go('page',PAGES.find(p=>p.screens.includes(unanswered[0]))?.id)}>Review unanswered symptom lists ({unanswered.length})</button>}
                 <NotAsked missing={full.plan.missing_inputs} onGo={(id) => go('page', PAGES.find((p) => p.screens.includes(id))?.id)} />
                 <PlanStats lines={full.plan.lines} states={v.lines}/>
-                {v.approved ? <div className="handoff"><h2>Patient guidance</h2>
-                  <Delivery flagged={full.red_flags.length>0} phone={phone} setPhone={setPhone} lines={planNow(full)!.approved.lines.filter(l=>l.audience==='person')}/>
+                {v.approved ? <div className="handoff"><h2>Diet &amp; exercise chart</h2>
+                  <Delivery urgent={full.red_flags.some(h=>h.tier===1)} flagged={full.red_flags.length>0} phone={phone} setPhone={setPhone} lines={planNow(full)!.approved.lines.filter(l=>l.audience==='person')}/>
                   <button className="small-link" onClick={()=>downloadReview(reviewText(full,planNow(full)!.approved,true,v.reason))}>Download clinician review (.txt)</button>
                 </div> : <div className="editor"><PlanBody plan={full.plan} lines={v.lines} locked={v.approved}
                   set={(id, s) => setV((p) => ({ ...p, approved: false, lines: { ...p.lines, [id]: { ...(p.lines[id] ?? {}), ...s } } }))} />
@@ -401,6 +399,23 @@ export default function App({accountId,onSignOut}:{accountId?:string;onSignOut?:
   );
 }
 
+function Navigator({label,current,onGo}:{label:string;current?:string;onGo:(id:string)=>void}){
+ const ref=useRef<HTMLDialogElement>(null)
+ const jump=(id:string)=>{ref.current?.close();onGo(id)}
+ return <>
+   <button className="openSections" onClick={()=>{ref.current?.showModal();ref.current?.querySelector('[aria-current]')?.scrollIntoView({block:'center'})}} aria-haspopup="dialog">{label}
+     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" stroke="currentColor" fill="none" strokeWidth="1.6"/></svg>
+   </button>
+   <dialog ref={ref} className="sectionsDialog" aria-label="Visit sections" onClick={e=>{if(e.target===e.currentTarget)ref.current?.close()}}>
+    <div><header><h2>Visit sections</h2><button onClick={()=>ref.current?.close()}>Close</button></header>
+    <button onClick={()=>jump('patient')}>Patient details</button>
+    {stages.map((stage,i)=><section key={stage.start}><h3>{stage.title}</h3>
+      {PAGES.slice(stage.start,stages[i+1]?.start).map(item=><button key={item.id} aria-current={current===item.id?'step':undefined} onClick={()=>jump(item.id)}>{item.title}</button>)}
+    </section>)}</div>
+   </dialog>
+ </>
+}
+
 function TestButton({ pid, onPick, demo }: { pid: string; onPick: (pid: string) => void; demo?: boolean }) {
   const r = TEST_ROWS.find((x) => x.pid === pid)!;
   return (
@@ -413,7 +428,7 @@ function TestButton({ pid, onPick, demo }: { pid: string; onPick: (pid: string) 
 function Opt({ on, onClick, children, wide }: { on: boolean; onClick: () => void; children: React.ReactNode; wide?: boolean }) {
   return (
     <button className={`answer ${on ? 'selected' : ''} ${wide ? '' : 'inline'}`} aria-pressed={on} onClick={onClick}>
-      {on && '✓ '}{children}
+      {on && <span aria-hidden="true" className="checkText">✓ </span>}{children}
     </button>
   );
 }
@@ -448,7 +463,7 @@ function TextField({ label, value, set }: { label: string; value?: string; set: 
   );
 }
 
-function Ticks({ q, codes, value, set }: { q: { ticks: { code: string; label: string }[] }; codes: string[]; value?: TickState; set: (t: TickState | undefined) => void }) {
+function Ticks({ q, codes, value, set, afterNone }: { afterNone?:()=>void; q: { ticks: { code: string; label: string }[] }; codes: string[]; value?: TickState; set: (t: TickState | undefined) => void }) {
   const list = Array.isArray(value) ? value : [];
   const toggle = (c: string) => set(list.includes(c) ? list.filter((x) => x !== c) : [...list, c]);
   return (
@@ -461,7 +476,7 @@ function Ticks({ q, codes, value, set }: { q: { ticks: { code: string; label: st
         ))}
       </div>
       <div className="none-row">
-        <Opt wide on={value === 'none'} onClick={() => set(value === 'none' ? undefined : 'none')}>{COMMON.none}</Opt>
+        <Opt wide on={value === 'none'} onClick={() => {set(value === 'none' ? undefined : 'none');if(value===undefined)afterNone?.()}}>{afterNone?'None of these · Next →':COMMON.none}</Opt>
         <Opt wide on={value === 'notsure'} onClick={() => set(value === 'notsure' ? undefined : 'notsure')}>{COMMON.notsure}</Opt>
       </div>
     </>
@@ -469,7 +484,8 @@ function Ticks({ q, codes, value, set }: { q: { ticks: { code: string; label: st
 }
 
 /** One question block inside a topic page (U7: several questions per page, one Next at the bottom). */
-function QuestionScreen({ id, u, setVal, setTicks }: {
+function QuestionScreen({ id, u, setVal, setTicks, afterNone }: {
+  afterNone?:()=>void;
   id: string; u: UiState;
   setVal: (k: string, v: unknown) => void;
   setTicks: (k: string, v: TickState | undefined) => void;
@@ -482,11 +498,15 @@ function QuestionScreen({ id, u, setVal, setTicks }: {
   // Tick group screens
   if (/^S0[12][abc]$/.test(id) || ['S03', 'P01', 'P06'].includes(id)) {
     const g = groupDef(id);
+    if(['S01a','S02a'].includes(id) && u.t[id]==='none')return <section className="qpart">
+      <h1 className="q">{g.q.text}</h1>
+      <button className="answerSummary" onClick={()=>setTicks(id,undefined)}>{g.heading} · None <span>Change</span></button>
+    </section>
     return (
       <section className="qpart" id={id} tabIndex={-1}>
         {!['S01b','S02b'].includes(id) && <h1 className="q">{id==='P06'?'What limits walking or exercise?':g.q.text}</h1>}
         {g.heading && <h2 className="sub">{g.heading}</h2>}
-        <Ticks q={g.q} codes={g.ticks} value={u.t[id]} set={(t) => setTicks(id, t)} />
+        <Ticks afterNone={afterNone} q={g.q} codes={g.ticks} value={u.t[id]} set={(t) => setTicks(id, t)} />
         {g.fields.map((f) => {
           const fd = g.q.fields.find((x: { id: string }) => x.id === f);
           const key = `${id.slice(0, 3)}.${f}`;
@@ -500,29 +520,36 @@ function QuestionScreen({ id, u, setVal, setTicks }: {
     const fd = q.fields.find((x: { id: string }) => x.id === 'sicknow');
     return <ChoiceScreen text={fd.text} q={fd} value={v['S02.sicknow']} onPick={auto('S02.sicknow')} />;
   }
-  if (['S06', 'S07', 'S09', 'T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07'].includes(id)) {
+  if (id==='S08'||id==='S06'||id==='S07'){
+    const fields:{id:string;text:string;options:string[]}[]=id==='S08'?q.fields:[{id,text:q.text,options:q.options}]
+    const names:Record<string,string>={S06:'Pregnant or possibly pregnant?',S07:'Kidney problem diagnosed by a doctor?',dm:'Diabetes diagnosed by a doctor?',ins:'Takes insulin?',med:'Other glucose-lowering medicine?'}
+    return <section className="historyGrid">
+      {id!=='S08' && (id==='S06'||u.v.S05==='M') && <h1>Health history</h1>}
+      {id==='S08' && <h2>Diabetes & medicines</h2>}
+      {fields.map(f=>{
+        const key=id==='S08'?'S08.'+f.id:id
+        return <div className="historyItem" key={key}>
+          <span>{names[f.id]}</span>
+          <div className="choice-row" role="group" aria-label={names[f.id]}>
+            {f.options.map(o=><Opt key={o} on={v[key]===o} onClick={()=>auto(key)(o)}>{optLabel(q,o)}</Opt>)}
+          </div>
+        </div>
+      })}
+      {id==='S08'&&(v['S08.med']==='yes'||v['S08.medName'])&&<TextField label="Glucose-lowering medicine" value={v['S08.medName']} set={s=>setVal('S08.medName',s)}/>}
+    </section>
+  }
+  if (['S09', 'T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07'].includes(id)) {
     const prompt:Record<string,string>={
       T04:'High blood pressure, diabetes or heart disease in a parent or sibling?',
       T05:'Diabetes in either parent?',
       T01:'Smoking or smokeless tobacco use, including gutka or khaini?',
       T02:'Alcohol every day?',
       T03:'At least 150 minutes of physical activity a week?',
-      S06:'Pregnant or possibly pregnant?',
-      S07:'Kidney disease or a kidney problem diagnosed by a doctor?'
+      S09:'Eating disorder or treatment for one, now or in the past?',
+      T06:'Exercises regularly?'
     }
-    return <ChoiceScreen text={prompt[id]??q.text} q={q} value={v[id]} onPick={auto(id)} />;
-  }
-  if (id === 'S08') {
-    return (
-      <section className="qpart">
-        <h1 className="q">Diabetes and medicines</h1>
-        {q.fields.map((f: { id: string; text: string; options: string[] }) => (
-          <Choice key={f.id} q={f} value={v[`S08.${f.id}`]} onPick={(o) => setVal(`S08.${f.id}`, o)} />
-        ))}
-        <TextField label="Sugar medicine name (if yes)" value={v['S08.medName']} set={(s) => setVal('S08.medName', s)} />
-        <Done label="Next" />
-      </section>
-    );
+    if(id==='T03')return <ChoiceScreen text="All activities combined, per week" q={{...q,labels:{lt150:'Under 150 min',ge150:'150 min or more'}}} value={v[id]} onPick={auto(id)}/>
+    return <ChoiceScreen text={prompt[id]??q.text} q={id==='S09'?{...q,labels:{...q.labels,now:'Current',past:'Past'}}:q} value={v[id]} onPick={auto(id)} />;
   }
   if (id === 'S10') {
     const t = u.t.S10;
@@ -530,7 +557,7 @@ function QuestionScreen({ id, u, setVal, setTicks }: {
     return (
       <section className="qpart">
         <h1 className="q illustrated">{q.text}</h1>
-        <Ticks q={q} codes={q.ticks.map((x: { code: string }) => x.code)} value={t} set={(x) => setTicks('S10', x)} />
+        <Ticks afterNone={afterNone} q={q} codes={q.ticks.map((x: { code: string }) => x.code)} value={t} set={(x) => setTicks('S10', x)} />
         {Array.isArray(t) && t.length > 0 && (
           <>
             <TextField label={`${f('date').text} (MM-YYYY, or leave blank if unknown)`} value={v['S10.date']} set={(s) => setVal('S10.date', s)} />
@@ -629,13 +656,14 @@ function QuestionScreen({ id, u, setVal, setTicks }: {
   if (id === 'P05') {
     return (
       <section className="qpart">
-        <h1 className="q">Usual activity, including housework or farm work</h1>
-        <div className="choice-row">{['Walking','Cycling','Yoga'].map((name,i)=><Opt key={name} on={v['P05.type']===name} onClick={()=>setVal('P05.type',name)}><Art item={[77,76,87][i]}/>{name}</Opt>)}</div>
-        <TextField label="Activity (or none)"  value={v['P05.type']} set={(s) => setVal('P05.type', s)} />
+        <h1 className="q">Usual activity</h1>
+        <div className="moveTypes">{['Walking','Cycling','Yoga'].map((name,i)=><Opt key={name} on={v['P05.type']===name} onClick={()=>setVal('P05.type',name)}><Art item={[77,76,87][i]}/>{name}</Opt>)}</div>
+        <label className="activityName"><input aria-label="Activity or none" placeholder="Other activity, farm work or none" value={v['P05.type']??''} onChange={e=>setVal('P05.type',e.target.value)}/></label>
         <strong>Days per week</strong><div className="days">{Array.from({length:8},(_,i)=><Opt key={i} on={v['P05.days']===String(i)} onClick={()=>setVal('P05.days',v['P05.days']===String(i)?undefined:String(i))}>{i}</Opt>)}</div>
-        <strong>Time per session</strong>
-        <div className="choice-row">{[10,20,30,45,60].map(n=><Opt key={n} on={v['P05.min']===String(n)} onClick={()=>setVal('P05.min',String(n))}>{n} min</Opt>)}</div>
-        <NumField id="min" label="Minutes each time" unit="minutes" value={v['P05.min']} set={(s) => setVal('P05.min', s)} />
+        <strong>Minutes per session</strong><div className="minuteRow">
+        <div className="minuteOptions">{[10,20,30,45,60].map(n=><Opt key={n} on={v['P05.min']===String(n)} onClick={()=>setVal('P05.min',String(n))}>{n}</Opt>)}</div>
+        <input aria-label="Custom minutes per session" type="number" inputMode="numeric" placeholder="Other" value={v['P05.min']??''} onChange={e=>setVal('P05.min',e.target.value)}/></div>
+        {Number(v['P05.days'])>0 && Number(v['P05.min'])>0 && <p className="subtotal">{v['P05.days']} days × {v['P05.min']} min = {Number(v['P05.days'])*Number(v['P05.min'])} min/week for this activity</p>}
         <Done label="Next" />
       </section>
     );
@@ -643,7 +671,7 @@ function QuestionScreen({ id, u, setVal, setTicks }: {
   if (id === 'P07') {
     return (
       <section className="qpart">
-        <h1 className="q">Usual work and sleep schedule</h1>
+
         <Hours label="Work hours" value={v['P07.work']} set={(s) => setVal('P07.work', s)} />
         <Choice label="Shift or night work" options={['yes', 'no']} value={v['P07.shift']} onPick={(o) => setVal('P07.shift', o)} />
         <Hours label="Sleep hours" value={v['P07.sleep']} set={(s) => setVal('P07.sleep', s)} />
@@ -678,7 +706,8 @@ function FoodWeek({u,setVal}:{u:UiState;setVal:(k:string,v:unknown)=>void}) {
 function Hours({label,value='',set}:{label:string;value?:string;set:(v:string)=>void}){
  const parts=value.split('-')
  if(value && !/^([0-9]{2}:[0-9]{2})?-([0-9]{2}:[0-9]{2})?$/.test(value))return <TextField label={label} value={value} set={set}/>
- return <fieldset className="clock"><legend>{label}</legend>{['From','To'].map((t,i)=><label key={t}>{t}<input type="time" value={parts[i]??''} onChange={e=>{
+ const presets=label==='Work hours'?['09:00-17:00','10:00-18:00']:['22:00-06:00','23:00-07:00']
+ return <fieldset className="clock"><legend>{label}</legend><div className="timePresets">{presets.map(range=><button key={range} aria-pressed={value===range} onClick={()=>set(range)}>{range.replace('-',' – ')}</button>)}</div>{['From','To'].map((t,i)=><label key={t}>{t}<input type="time" value={parts[i]??''} onChange={e=>{
    const pair=[parts[0]??'',parts[1]??''];pair[i]=e.target.value;set(pair.some(Boolean)?pair.join('-'):'')
  }}/></label>)}</fieldset>
 }
@@ -724,12 +753,13 @@ export function RedFlags({ r, u }: { r: EvalResult; u: UiState }) {
   // Each thing ticked or read shows once, with the level of the most urgent flag it is part of.
   const seen = new Map<string, string | undefined>();
   for (const h of hits) for (const t of triggers(h, u, r).map(plain)) if (t && !seen.has(t)) seen.set(t, (h as { level?: string }).level);
+  const mixedLevels=new Set(seen.values()).size>1
   const says = [...new Map(hits.map((h) => [`${plain(h.text)}|${flagSource(h.id)}`, { act: plain(h.text), src: flagSource(h.id) }])).values()].filter((x) => x.act || x.src);
   return (
     <>
       <ul className="fired">
         {[...seen].map(([t, lvl]) => (
-          <li key={t} className="body">{t}{lvl && <span className="level-word">{LEVEL_WORD[lvl]}</span>}</li>
+          <li key={t} className="body">{t}{lvl && (mixedLevels || lvl!=="emergency") && <span className="level-word">{LEVEL_WORD[lvl]}</span>}</li>
         ))}
       </ul>
       {says.length > 0 && (

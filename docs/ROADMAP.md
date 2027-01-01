@@ -10,7 +10,7 @@ Xustho is a demo today. This page says what works, what must come before any rea
 - Scores from the Indian Diabetes Risk Score and the CBAC checklist, and blood pressure and body-size bands.
 - Red flags show to the doctor as flags. They never stop the visit.
 - Every patient gets a draft diet plan and exercise plan. Each line has a plain reason and a named source.
-- The doctor edits or removes lines, adds a note and approves. A patient copy groups the approved lines into plain sections. A clinician review can be downloaded as text.
+- The doctor edits or removes lines, adds a note and approves. The patient chart groups approved guidance into diet, exercise and habits. Both new and saved visits support local PDF download and a device share sheet when file sharing is available. Otherwise attach the download manually in WhatsApp or email. The phone simulation sends nothing. A clinician review can be downloaded as text.
 - Approved visits are saved online (Convex) and listed in Past visits.
 - An offline copy runs from one HTML file with no network and no login.
 - Tests run the engine on 30 synthetic patients with known expected results.
